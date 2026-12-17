@@ -1,0 +1,118 @@
+{
+  "note": "The ladder, and the jitter, exactly as APP-CONTRACT-SIGNALS.md section 8.3 gives them. A case's delay is the wait before failure number 'failures' for a sender that has failed every time since it was seeded; the generator advances once per failure, so 'failures' 3 is the third number it produces.",
+  "seed": 20261214,
+  "ladder_seconds": [
+    30,
+    60,
+    120,
+    300,
+    900,
+    1800,
+    3600
+  ],
+  "cases": [
+    {
+      "id": "b01",
+      "about": "failure number 1 from a sender seeded with the file's seed",
+      "failures": 1,
+      "base_seconds": 30,
+      "delay_ms": 30750
+    },
+    {
+      "id": "b02",
+      "about": "failure number 2 from a sender seeded with the file's seed",
+      "failures": 2,
+      "base_seconds": 60,
+      "delay_ms": 62040
+    },
+    {
+      "id": "b03",
+      "about": "failure number 3 from a sender seeded with the file's seed",
+      "failures": 3,
+      "base_seconds": 120,
+      "delay_ms": 138720
+    },
+    {
+      "id": "b04",
+      "about": "failure number 4 from a sender seeded with the file's seed",
+      "failures": 4,
+      "base_seconds": 300,
+      "delay_ms": 305700
+    },
+    {
+      "id": "b05",
+      "about": "failure number 5 from a sender seeded with the file's seed",
+      "failures": 5,
+      "base_seconds": 900,
+      "delay_ms": 932400
+    },
+    {
+      "id": "b06",
+      "about": "failure number 6 from a sender seeded with the file's seed",
+      "failures": 6,
+      "base_seconds": 1800,
+      "delay_ms": 2129400
+    },
+    {
+      "id": "b07",
+      "about": "failure number 7 from a sender seeded with the file's seed",
+      "failures": 7,
+      "base_seconds": 3600,
+      "delay_ms": 4219200
+    },
+    {
+      "id": "b08",
+      "about": "failure number 8 from a sender seeded with the file's seed",
+      "failures": 8,
+      "base_seconds": 3600,
+      "delay_ms": 4028400
+    },
+    {
+      "id": "b09",
+      "about": "failure number 9 from a sender seeded with the file's seed",
+      "failures": 9,
+      "base_seconds": 3600,
+      "delay_ms": 3776400
+    },
+    {
+      "id": "s0-1",
+      "about": "failure number 1 from the all-zero seed",
+      "seed": 0,
+      "failures": 1,
+      "base_seconds": 30,
+      "delay_ms": 35280
+    },
+    {
+      "id": "s0-2",
+      "about": "failure number 2 from the all-zero seed",
+      "seed": 0,
+      "failures": 2,
+      "base_seconds": 60,
+      "delay_ms": 65160
+    },
+    {
+      "id": "s0-3",
+      "about": "failure number 3 from the all-zero seed",
+      "seed": 0,
+      "failures": 3,
+      "base_seconds": 120,
+      "delay_ms": 120600
+    },
+    {
+      "id": "s32-1",
+      "about": "failure number 1 from the largest 32-bit seed",
+      "seed": 4294967295,
+      "failures": 1,
+      "base_seconds": 30,
+      "delay_ms": 32700
+    },
+    {
+      "id": "s32-2",
+      "about": "failure number 2 from the largest 32-bit seed",
+      "seed": 4294967295,
+      "failures": 2,
+      "base_seconds": 60,
+      "delay_ms": 64500
+    }
+  ]
+}

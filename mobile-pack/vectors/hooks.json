@@ -1,0 +1,45 @@
+{
+  "about": "The platform hooks as inputs and expected events. Both cores' mappers are held to every case here, and the two cores' answers must match to the byte once built. A case that expects null is a platform callback that must record nothing.",
+  "cases": [
+    {"id": "h01", "hook": "power", "inputs": {"action": "android.intent.action.ACTION_POWER_CONNECTED", "level": 0.42, "plugged": "usb"},
+     "expect": {"kind": "power.connected", "label": null, "data": {}}},
+    {"id": "h02", "hook": "power", "inputs": {"action": "android.intent.action.ACTION_POWER_DISCONNECTED", "level": 0.31, "plugged": null},
+     "expect": {"kind": "power.disconnected", "label": null, "data": {}}},
+    {"id": "h03", "hook": "power", "inputs": {"action": "android.intent.action.BATTERY_LOW", "level": 0.05, "plugged": null},
+     "expect": null},
+    {"id": "h04", "hook": "power", "inputs": {"shortcut": "connected"}, "expect": {"kind": "power.connected", "label": null, "data": {}}},
+    {"id": "h05", "hook": "power", "inputs": {"shortcut": "disconnected"}, "expect": {"kind": "power.disconnected", "label": null, "data": {}}},
+
+    {"id": "h06", "hook": "day.unlock", "inputs": {"first_of_day": true}, "expect": {"kind": "day.started", "label": null, "data": {"source": "unlock"}}},
+    {"id": "h07", "hook": "day.unlock", "inputs": {"first_of_day": false}, "expect": null},
+    {"id": "h08", "hook": "day.alarm", "inputs": {"alarm_stopped": true}, "expect": {"kind": "day.started", "label": null, "data": {"source": "alarm"}}},
+    {"id": "h09", "hook": "day.alarm", "inputs": {"alarm_stopped": false}, "expect": null},
+
+    {"id": "h10", "hook": "health", "inputs": {"record_type": "sleep.session", "minutes": 420}, "expect": {"kind": "sleep.ended", "label": null, "data": {"minutes": 420}}},
+    {"id": "h11", "hook": "health", "inputs": {"record_type": "sleep.session", "minutes": 0}, "expect": {"kind": "sleep.ended", "label": null, "data": {"minutes": 0}}},
+    {"id": "h12", "hook": "health", "inputs": {"record_type": "sleep.session", "minutes": null}, "expect": null},
+    {"id": "h13", "hook": "health", "inputs": {"record_type": "exercise.session", "minutes": 31, "activity": "run"}, "expect": {"kind": "workout.ended", "label": null, "data": {"activity": "run", "minutes": 31}}},
+    {"id": "h14", "hook": "health", "inputs": {"record_type": "exercise.session", "minutes": 31, "activity": null}, "expect": null},
+    {"id": "h15", "hook": "health", "inputs": {"record_type": "steps.record", "minutes": 5, "activity": "walk"}, "expect": null},
+
+    {"id": "h16", "hook": "drive", "inputs": {"car_connected": true}, "expect": {"kind": "drive.started", "label": null, "data": {}}},
+    {"id": "h17", "hook": "drive", "inputs": {"car_connected": false}, "expect": {"kind": "drive.ended", "label": null, "data": {}}},
+
+    {"id": "h18", "hook": "tap.checkin", "inputs": {"label": "gym"}, "expect": {"kind": "checkin.tapped", "label": "gym", "data": {}}},
+    {"id": "h19", "hook": "tap.checkin", "inputs": {"label": ""}, "expect": null},
+    {"id": "h20", "hook": "tap.checkin", "inputs": {"label": "Gym"}, "expect": null},
+    {"id": "h21", "hook": "tap.tag", "inputs": {"label": "desk"}, "expect": {"kind": "tag.tapped", "label": "desk", "data": {}}},
+    {"id": "h22", "hook": "tap.tag", "inputs": {"label": "AA:BB:CC:DD"}, "expect": null},
+    {"id": "h23", "hook": "meal", "inputs": {"meal": "lunch", "kcal_today": 640, "food_name": "Chicken salad"}, "expect": {"kind": "meal.logged", "label": null, "data": {"meal": "lunch", "kcal_today": 640}}},
+    {"id": "h24", "hook": "meal", "inputs": {"meal": "unknown", "kcal_today": null, "food_name": "Toast"}, "expect": {"kind": "meal.logged", "label": null, "data": {"meal": "unknown", "kcal_today": null}}},
+    {"id": "h25", "hook": "meal", "inputs": {"meal": "brunch", "kcal_today": 100}, "expect": null},
+    {"id": "h26", "hook": "network", "inputs": {"action": "joined", "known": {"net-home": "home"}, "identifier": "net-home", "ssid": "net-home", "at": "2026-12-14T07:42:10+00:00"}, "expect": {"kind": "network.joined", "label": "home", "data": {}}},
+    {"id": "h27", "hook": "network", "inputs": {"action": "joined", "known": {"net-home": "home"}, "identifier": "net-other", "ssid": "net-other", "at": "2026-12-14T07:42:10+00:00"}, "expect": null},
+    {"id": "h28", "hook": "network", "inputs": {"action": "lost", "known": {"net-office": "office"}, "identifier": "net-office", "ssid": "net-office", "at": "2026-12-14T07:42:10+00:00", "flush_at": "2026-12-14T07:43:11+00:00"}, "expect": {"kind": "network.lost", "label": "office", "data": {}}},
+    {"id": "h29", "hook": "network", "inputs": {"action": "lost", "known": {"net-home": "home"}, "identifier": "net-home", "ssid": "net-home", "at": "2026-12-14T07:42:10+00:00", "flush_at": "2026-12-14T07:43:10+00:00"}, "expect": null},
+    {"id": "h30", "hook": "focus", "inputs": {"label": "work", "state": "on", "mode_name": "mode-deep-work"}, "expect": {"kind": "focus.changed", "label": "work", "data": {"state": "on"}}},
+    {"id": "h31", "hook": "focus", "inputs": {"label": "Deep Work", "state": "on", "mode_name": "mode-deep-work"}, "expect": null},
+    {"id": "h32", "hook": "audio", "inputs": {"label": "gym-headphones", "connected": true, "address": "bt-gym"}, "expect": {"kind": "audio.connected", "label": "gym-headphones", "data": {}}},
+    {"id": "h33", "hook": "audio", "inputs": {"label": "AA:BB:CC:DD:EE:FF", "connected": false, "address": "AA:BB:CC:DD:EE:FF"}, "expect": null}
+  ]
+}

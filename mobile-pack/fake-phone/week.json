@@ -1,0 +1,1009 @@
+{
+  "about": "One simulated week for the fake phone. Every entry is a platform callback: the driver maps it through the hook mappers, records it through the real core, and sends it through the real sender. The week has a day with the host switched off, one answer lost after the host stored the event, one family revoked on the desktop, one family the user never shared (driving, which the phone's own consent gate drops), one event id reported twice, and two taps a second apart so the second joins the run the first started. It also logs meals, with one lunch skipped on Saturday, and home and office network changes, including one flap that cancels a held loss. On Tuesday the phone pauses in the middle of the bus journey so the host can be read while the journey is still going.",
+  "start": "2026-12-14T00:00:00+00:00",
+  "granted": [
+    "signals.power",
+    "signals.rhythm",
+    "signals.health",
+    "signals.taps",
+    "signals.food",
+    "signals.network",
+    "signals.focus",
+    "signals.devices",
+    "signals.travel",
+    "location.geofence"
+  ],
+  "features": [
+    "signals.power",
+    "signals.rhythm",
+    "signals.health",
+    "signals.taps",
+    "signals.food",
+    "signals.network",
+    "signals.focus",
+    "signals.devices",
+    "signals.travel",
+    "geofences"
+  ],
+  "host_registration": [
+    "signals.power",
+    "signals.rhythm",
+    "signals.health",
+    "signals.taps",
+    "signals.food",
+    "signals.network",
+    "signals.focus",
+    "signals.devices"
+  ],
+  "phases": [
+    {
+      "name": "monday-to-tuesday",
+      "host": "up",
+      "events": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        50,
+        51,
+        52,
+        56,
+        57,
+        58,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        75
+      ]
+    },
+    {
+      "name": "wednesday-outage",
+      "host": "down",
+      "events": [
+        9,
+        10,
+        11,
+        12,
+        38,
+        39,
+        53
+      ]
+    },
+    {
+      "name": "thursday-to-friday",
+      "host": "up",
+      "events": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        40,
+        41,
+        42,
+        43,
+        44,
+        54,
+        55,
+        59,
+        60,
+        61,
+        62,
+        73,
+        74
+      ]
+    },
+    {
+      "name": "saturday",
+      "host": "up",
+      "events": [
+        18,
+        19,
+        45,
+        46
+      ]
+    },
+    {
+      "name": "burst",
+      "host": "up",
+      "events": [
+        22,
+        23
+      ]
+    },
+    {
+      "name": "sunday",
+      "host": "up",
+      "events": [
+        20,
+        21,
+        30,
+        47,
+        48,
+        49,
+        63
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "e01",
+      "offset": 25200,
+      "hook": "day.unlock",
+      "inputs": {
+        "first_of_day": true
+      },
+      "event_id": "0a1b2c3d-4e5f-4a6b-8c9d-0e1f2a3b4c5d",
+      "note": "Monday, first unlock"
+    },
+    {
+      "id": "e24",
+      "offset": 25500,
+      "hook": "network",
+      "inputs": {
+        "identifier": "net-home",
+        "connected": true
+      },
+      "event_id": "42ed61a7-42a1-4d68-a1dd-cf3d3a4790e9",
+      "note": "Monday 07:05: the home network is joined"
+    },
+    {
+      "id": "e31",
+      "offset": 27000,
+      "hook": "meal",
+      "inputs": {
+        "meal": "breakfast",
+        "kcal": 300.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "48a61cf6-c7b1-4a0e-b9dd-952f40b1a269",
+      "note": "Monday 07:30: breakfast record one"
+    },
+    {
+      "id": "e32",
+      "offset": 27060,
+      "hook": "meal",
+      "inputs": {
+        "meal": "breakfast",
+        "kcal": 50.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "56a55643-7c97-4f60-b52e-d6aecb7c139f",
+      "note": "Monday 07:31: another breakfast record, grouped into the same event"
+    },
+    {
+      "id": "e02",
+      "offset": 28800,
+      "hook": "drive",
+      "inputs": {
+        "car_connected": true
+      },
+      "event_id": "1a2b3c4d-5e6f-4a7b-8c9d-1e2f3a4b5c6d",
+      "note": "Monday, getting in"
+    },
+    {
+      "id": "e03",
+      "offset": 31200,
+      "hook": "drive",
+      "inputs": {
+        "car_connected": false
+      },
+      "event_id": "2a3b4c5d-6f70-4a8b-8c9d-2e3f4a5b6c7d",
+      "note": "Monday, getting out"
+    },
+    {
+      "id": "e25",
+      "offset": 32400,
+      "hook": "network",
+      "inputs": {
+        "identifier": "net-home",
+        "connected": false
+      },
+      "event_id": "234f414d-088a-4d25-be9e-3a40f3dc0def",
+      "note": "Monday 09:00: home drops, then rejoins 30 seconds later: a flap that sends nothing"
+    },
+    {
+      "id": "e26",
+      "offset": 32430,
+      "hook": "network",
+      "inputs": {
+        "identifier": "net-home",
+        "connected": true
+      },
+      "event_id": "7fe88eeb-7ebb-452f-94d1-0414eec05ba1",
+      "note": "Monday 09:00:30: the rejoin cancels the held loss"
+    },
+    {
+      "id": "e27",
+      "offset": 32700,
+      "hook": "network",
+      "inputs": {
+        "identifier": "net-home",
+        "connected": false
+      },
+      "event_id": "75361eea-0146-481e-b6d1-2ef8cf7376d9",
+      "note": "Monday 09:05: home drops and stays gone past sixty seconds"
+    },
+    {
+      "id": "e28",
+      "offset": 32761,
+      "hook": "network",
+      "inputs": {
+        "identifier": "net-office",
+        "connected": true
+      },
+      "event_id": "ee0e64cf-ae02-422d-8f76-d9bb120c52f7",
+      "note": "Monday 09:06:01: the office network is joined after the held loss is sent"
+    },
+    {
+      "id": "e50",
+      "offset": 33000,
+      "hook": "focus",
+      "inputs": {
+        "identifier": "mode-deep-work",
+        "state": "on"
+      },
+      "event_id": "71b5510c-626b-4337-a647-e22d30c1748f",
+      "note": "Monday 09:10: the work focus turns on"
+    },
+    {
+      "id": "e33",
+      "offset": 45000,
+      "hook": "meal",
+      "inputs": {
+        "meal": "lunch",
+        "kcal": 600.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "9168f1d4-eb6d-4d68-ae01-4a8f7590e3ed",
+      "note": "Monday 12:30: lunch"
+    },
+    {
+      "id": "e51",
+      "offset": 61200,
+      "hook": "focus",
+      "inputs": {
+        "identifier": "mode-deep-work",
+        "state": "off"
+      },
+      "event_id": "e0ca4d1c-3bcd-447c-a109-fa0a67d06b88",
+      "note": "Monday 17:00: the work focus turns off; held sixty seconds and then sent"
+    },
+    {
+      "id": "e34",
+      "offset": 68400,
+      "hook": "meal",
+      "inputs": {
+        "meal": "dinner",
+        "kcal": 700.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "aa52cc0a-2fef-4a21-8b26-b878fd326952",
+      "note": "Monday 19:00: dinner"
+    },
+    {
+      "id": "e04",
+      "offset": 77400,
+      "hook": "power",
+      "inputs": {
+        "action": "android.intent.action.ACTION_POWER_CONNECTED",
+        "level": 0.22,
+        "plugged": "usb"
+      },
+      "event_id": "3a4b5c6d-7081-4a9b-8c9d-3e4f5a6b7c8d",
+      "note": "Monday night, on the charger"
+    },
+    {
+      "id": "e05",
+      "offset": 112200,
+      "hook": "day.unlock",
+      "inputs": {
+        "first_of_day": true
+      },
+      "event_id": "4a5b6c7d-8192-4aab-8c9d-4e5f6a7b8c9d",
+      "note": "Tuesday, first unlock"
+    },
+    {
+      "id": "e35",
+      "offset": 112800,
+      "hook": "meal",
+      "inputs": {
+        "meal": "breakfast",
+        "kcal": 250.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "232f2d53-8f48-4f3d-a2a1-cf8e846c679f",
+      "note": "Tuesday 07:20: breakfast"
+    },
+    {
+      "id": "e06",
+      "offset": 113400,
+      "hook": "power",
+      "inputs": {
+        "action": "android.intent.action.ACTION_POWER_DISCONNECTED",
+        "level": 1.0,
+        "plugged": null
+      },
+      "event_id": "5a6b7c8d-92a3-4abb-8c9d-5e6f7a8b9c0d",
+      "note": "Tuesday, off the charger"
+    },
+    {
+      "id": "e65",
+      "offset": 114600,
+      "hook": "journey",
+      "inputs": {
+        "activity": "in_vehicle"
+      },
+      "event_id": "b7000000-0000-4000-8000-000000000041",
+      "note": "Tuesday 07:50: the bus leaves"
+    },
+    {
+      "id": "e66",
+      "offset": 115800,
+      "hook": "journey",
+      "inputs": {
+        "activity": "still"
+      },
+      "event_id": "b7000000-0000-4000-8000-000000000042",
+      "note": "Tuesday 08:10: a stop at the station, two minutes"
+    },
+    {
+      "id": "e67",
+      "offset": 115920,
+      "hook": "journey",
+      "inputs": {
+        "activity": "in_vehicle"
+      },
+      "event_id": "b7000000-0000-4000-8000-000000000043",
+      "note": "Tuesday 08:12: the bus goes on: the stop joins one journey"
+    },
+    {
+      "id": "e75",
+      "offset": 116100,
+      "hook": "pause",
+      "name": "commute",
+      "inputs": {},
+      "event_id": "b7000000-0000-4000-8000-0000000000aa",
+      "note": "Tuesday 08:15: still on the bus. The phone stops here while the host is read, then goes on"
+    },
+    {
+      "id": "e68",
+      "offset": 116400,
+      "hook": "journey",
+      "inputs": {
+        "activity": "walking"
+      },
+      "event_id": "b7000000-0000-4000-8000-000000000044",
+      "note": "Tuesday 08:20: the bus ends: one 30-minute journey across the stop"
+    },
+    {
+      "id": "e52",
+      "offset": 119400,
+      "hook": "focus",
+      "inputs": {
+        "identifier": "mode-deep-work",
+        "state": "on"
+      },
+      "event_id": "a4b2b240-3902-4c21-8c8b-b26e7c639943",
+      "note": "Tuesday 09:10: the work focus turns on again"
+    },
+    {
+      "id": "e56",
+      "offset": 122400,
+      "hook": "focus",
+      "inputs": {
+        "identifier": "mode-other",
+        "state": "on"
+      },
+      "event_id": "04c34c2c-b5e9-4e41-b7e5-33645a11903f",
+      "note": "Tuesday 10:00: a mode the user never shared must send nothing"
+    },
+    {
+      "id": "e29",
+      "offset": 129600,
+      "hook": "network",
+      "inputs": {
+        "identifier": "net-office",
+        "connected": false
+      },
+      "event_id": "61f3616f-ae4d-4372-95d8-81ba4a49c1f5",
+      "note": "Tuesday 12:00: office drops and stays gone"
+    },
+    {
+      "id": "e36",
+      "offset": 130500,
+      "hook": "meal",
+      "inputs": {
+        "meal": "lunch",
+        "kcal": 550.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "1191cd5f-3b13-4285-9608-8bc99f50e7ac",
+      "note": "Tuesday 12:15: lunch"
+    },
+    {
+      "id": "e07",
+      "offset": 131400,
+      "hook": "health",
+      "inputs": {
+        "record_type": "exercise.session",
+        "minutes": 31,
+        "activity": "run"
+      },
+      "event_id": "6a7b8c9d-a3b4-4acb-8c9d-6e7f8a9b0c1d",
+      "note": "Tuesday lunchtime, a run"
+    },
+    {
+      "id": "e69",
+      "offset": 133200,
+      "hook": "journey",
+      "inputs": {
+        "activity": "in_vehicle"
+      },
+      "event_id": "b7000000-0000-4000-8000-000000000045",
+      "note": "Tuesday 13:00: a three-minute car hop"
+    },
+    {
+      "id": "e70",
+      "offset": 133380,
+      "hook": "journey",
+      "inputs": {
+        "activity": "walking"
+      },
+      "event_id": "b7000000-0000-4000-8000-000000000046",
+      "note": "Tuesday 13:03: three minutes: under five, so no journey"
+    },
+    {
+      "id": "e57",
+      "offset": 140100,
+      "hook": "audio",
+      "inputs": {
+        "identifier": "bt-gym",
+        "connected": true
+      },
+      "event_id": "004792da-d7fb-4ac4-8c1b-62cdeba894e0",
+      "note": "Tuesday 14:55: the gym headphones connect, five minutes before the gym check-in"
+    },
+    {
+      "id": "e08",
+      "offset": 140400,
+      "hook": "tap.checkin",
+      "inputs": {
+        "label": "gym"
+      },
+      "event_id": "7a8b9c0d-b4c5-4adb-8c9d-7e8f9a0b1c2d",
+      "note": "Tuesday, the gym check-in that runs the user's job"
+    },
+    {
+      "id": "e64",
+      "offset": 142200,
+      "hook": "audio",
+      "inputs": {
+        "identifier": "bt-other",
+        "connected": true
+      },
+      "event_id": "ceea176f-80bf-4e76-91ad-5575218f08ff",
+      "note": "Tuesday 15:30: a device the user never listed must send nothing"
+    },
+    {
+      "id": "e58",
+      "offset": 145800,
+      "hook": "audio",
+      "inputs": {
+        "identifier": "bt-gym",
+        "connected": false
+      },
+      "event_id": "220a0c99-9a05-46d3-bc10-dd98e2070921",
+      "note": "Tuesday 16:30: the gym headphones disconnect; held sixty seconds and then sent"
+    },
+    {
+      "id": "e71",
+      "offset": 146700,
+      "hook": "airplane",
+      "inputs": {
+        "state": "on"
+      },
+      "event_id": "b7000000-0000-4000-8000-000000000047",
+      "note": "Tuesday 16:45: airplane mode on for a moment"
+    },
+    {
+      "id": "e72",
+      "offset": 146820,
+      "hook": "airplane",
+      "inputs": {
+        "state": "off"
+      },
+      "event_id": "b7000000-0000-4000-8000-000000000048",
+      "note": "Tuesday 16:47: off again within five minutes: neither is sent"
+    },
+    {
+      "id": "e37",
+      "offset": 154800,
+      "hook": "meal",
+      "inputs": {
+        "meal": "dinner",
+        "kcal": 650.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "47045fd6-2e3d-400f-90cb-718e1cf7b1c8",
+      "note": "Tuesday 19:00: dinner"
+    },
+    {
+      "id": "e38",
+      "offset": 199800,
+      "hook": "meal",
+      "inputs": {
+        "meal": "breakfast",
+        "kcal": 350.5,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "3db96c9c-8894-4d13-ac10-e0352e6ffdeb",
+      "note": "Wednesday 07:30: breakfast while the host is off"
+    },
+    {
+      "id": "e53",
+      "offset": 201600,
+      "hook": "focus",
+      "inputs": {
+        "identifier": "mode-deep-work",
+        "state": "off"
+      },
+      "event_id": "6692d482-9054-412c-9262-ace4fa808be0",
+      "note": "Wednesday 08:00, while the host is off: the work focus turns off"
+    },
+    {
+      "id": "e09",
+      "offset": 208800,
+      "hook": "power",
+      "inputs": {
+        "action": "android.intent.action.ACTION_POWER_CONNECTED",
+        "level": 0.4,
+        "plugged": "ac"
+      },
+      "event_id": "8a9b0c1d-c5d6-4aeb-8c9d-8e9f0a1b2c3d",
+      "note": "Wednesday morning, while the host is off"
+    },
+    {
+      "id": "e10",
+      "offset": 209400,
+      "hook": "power",
+      "inputs": {
+        "action": "android.intent.action.ACTION_POWER_DISCONNECTED",
+        "level": 0.6,
+        "plugged": null
+      },
+      "event_id": "9a0b1c2d-d6e7-4afb-8c9d-9e0f1a2b3c4d",
+      "note": "Wednesday morning"
+    },
+    {
+      "id": "e39",
+      "offset": 217800,
+      "hook": "meal",
+      "inputs": {
+        "meal": "lunch",
+        "kcal": 500.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "364aed38-f5ad-49fc-9fa6-0ef4c25d6521",
+      "note": "Wednesday 12:30: lunch while the host is off"
+    },
+    {
+      "id": "e11",
+      "offset": 219600,
+      "hook": "health",
+      "inputs": {
+        "record_type": "exercise.session",
+        "minutes": 25,
+        "activity": "walk"
+      },
+      "event_id": "ab1c2d3e-e7f8-4a0b-9c1d-0e1f2a3b4c5e",
+      "note": "Wednesday lunchtime, a walk"
+    },
+    {
+      "id": "e12",
+      "offset": 234000,
+      "hook": "tap.tag",
+      "inputs": {
+        "label": "desk"
+      },
+      "event_id": "bc2d3e4f-f809-4b1c-8d2e-1f2a3b4c5d6f",
+      "note": "Wednesday, the desk tag"
+    },
+    {
+      "id": "e73",
+      "offset": 279000,
+      "hook": "airplane",
+      "inputs": {
+        "state": "on"
+      },
+      "event_id": "b7000000-0000-4000-8000-000000000049",
+      "note": "Thursday 05:30: an early flight: airplane mode on"
+    },
+    {
+      "id": "e13",
+      "offset": 284400,
+      "hook": "day.unlock",
+      "inputs": {
+        "first_of_day": true
+      },
+      "event_id": "cd3e4f50-091a-4c2d-9e3f-2a3b4c5d6e70",
+      "note": "Thursday, first unlock"
+    },
+    {
+      "id": "e40",
+      "offset": 286200,
+      "hook": "meal",
+      "inputs": {
+        "meal": "breakfast",
+        "kcal": 400.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "2e0f3b9e-1f33-45e2-80d7-af0b4f5865d1",
+      "note": "Thursday 07:30: breakfast"
+    },
+    {
+      "id": "e74",
+      "offset": 288000,
+      "hook": "airplane",
+      "inputs": {
+        "state": "off"
+      },
+      "event_id": "b7000000-0000-4000-8000-00000000004a",
+      "note": "Thursday 08:00: off after the gate: the on is sent, then the off"
+    },
+    {
+      "id": "e14",
+      "offset": 302400,
+      "hook": "health",
+      "inputs": {
+        "record_type": "exercise.session",
+        "minutes": 45,
+        "activity": "cycle"
+      },
+      "event_id": "de4f5061-1a2b-4d3e-8f4a-3b4c5d6e7f81",
+      "note": "Thursday lunchtime: this family was revoked on the desktop yesterday"
+    },
+    {
+      "id": "e41",
+      "offset": 304200,
+      "hook": "meal",
+      "inputs": {
+        "meal": "lunch",
+        "kcal": 600.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "54898b7f-d535-4246-8f44-78a52188779a",
+      "note": "Thursday 12:30: lunch"
+    },
+    {
+      "id": "e59",
+      "offset": 327300,
+      "hook": "audio",
+      "inputs": {
+        "identifier": "bt-gym",
+        "connected": true
+      },
+      "event_id": "14c5514b-033d-4d30-b6fa-9a6c091cb8c3",
+      "note": "Thursday 18:55: the gym headphones connect for the gym check-in"
+    },
+    {
+      "id": "e15",
+      "offset": 327600,
+      "hook": "tap.checkin",
+      "inputs": {
+        "label": "gym"
+      },
+      "event_id": "ef506172-2b3c-4e4f-9a5b-4c5d6e7f8092",
+      "note": "Thursday, the gym check-in"
+    },
+    {
+      "id": "e42",
+      "offset": 327600,
+      "hook": "meal",
+      "inputs": {
+        "meal": "dinner",
+        "kcal": 700.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "209dd815-3f7f-42ae-9d3e-fefbeac1dd50",
+      "note": "Thursday 19:00: dinner"
+    },
+    {
+      "id": "e60",
+      "offset": 329400,
+      "hook": "audio",
+      "inputs": {
+        "identifier": "bt-gym",
+        "connected": false
+      },
+      "event_id": "618d8882-588a-4e53-95da-f0b6739cad87",
+      "note": "Thursday 19:30: the gym headphones drop, then reconnect thirty seconds later: a flap"
+    },
+    {
+      "id": "e61",
+      "offset": 329430,
+      "hook": "audio",
+      "inputs": {
+        "identifier": "bt-gym",
+        "connected": true
+      },
+      "event_id": "ba724c12-76b3-456b-8b2b-638d1376059a",
+      "note": "Thursday 19:30:30: the reconnect cancels the held disconnect, so neither is sent"
+    },
+    {
+      "id": "e62",
+      "offset": 333000,
+      "hook": "audio",
+      "inputs": {
+        "identifier": "bt-gym",
+        "connected": false
+      },
+      "event_id": "c3b91455-7efd-4fec-849d-132addb0a8cb",
+      "note": "Thursday 20:30: the gym headphones disconnect and stay gone"
+    },
+    {
+      "id": "e54",
+      "offset": 342000,
+      "hook": "focus",
+      "inputs": {
+        "identifier": "mode-sleep",
+        "state": "on"
+      },
+      "event_id": "3a0ee3e8-e45d-40c2-b4b4-5e4ac4a15c91",
+      "note": "Thursday 23:00: the sleep focus turns on for the night"
+    },
+    {
+      "id": "e55",
+      "offset": 369000,
+      "hook": "focus",
+      "inputs": {
+        "identifier": "mode-sleep",
+        "state": "off"
+      },
+      "event_id": "fab65f2f-baf1-44e6-b9b7-ff2d6e2670ed",
+      "note": "Friday 06:30: the sleep focus turns off"
+    },
+    {
+      "id": "e43",
+      "offset": 372600,
+      "hook": "meal",
+      "inputs": {
+        "meal": "breakfast",
+        "kcal": 300.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "3ac41bef-7fc9-43b3-b5d8-da548069cd2a",
+      "note": "Friday 07:30: breakfast"
+    },
+    {
+      "id": "e16",
+      "offset": 374400,
+      "hook": "drive",
+      "inputs": {
+        "car_connected": true
+      },
+      "event_id": "f0617283-3c4d-4f50-8b6c-5d6e7f8091a3",
+      "note": "Friday, getting in"
+    },
+    {
+      "id": "e17",
+      "offset": 376200,
+      "hook": "drive",
+      "inputs": {
+        "car_connected": false
+      },
+      "event_id": "01728394-4d5e-4061-9c7d-6e7f8091a2b4",
+      "note": "Friday, getting out"
+    },
+    {
+      "id": "e44",
+      "offset": 390600,
+      "hook": "meal",
+      "inputs": {
+        "meal": "lunch",
+        "kcal": 500.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "55e8ccb2-4841-47de-9266-929d22925547",
+      "note": "Friday 12:30: lunch"
+    },
+    {
+      "id": "e45",
+      "offset": 459000,
+      "hook": "meal",
+      "inputs": {
+        "meal": "breakfast",
+        "kcal": 350.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "b3540696-1080-48fc-b2a6-7bba51819ab1",
+      "note": "Saturday 07:30: breakfast"
+    },
+    {
+      "id": "e18",
+      "offset": 486000,
+      "hook": "tap.checkin",
+      "inputs": {
+        "label": "gym"
+      },
+      "event_id": "128394a5-5e6f-4172-8d8e-7f8091a2b3c5",
+      "note": "Saturday, the gym check-in"
+    },
+    {
+      "id": "e19",
+      "offset": 486600,
+      "hook": "tap.checkin",
+      "inputs": {
+        "label": "gym"
+      },
+      "event_id": "128394a5-5e6f-4172-8d8e-7f8091a2b3c5",
+      "note": "Saturday again: the same event id, so the host must call it a duplicate"
+    },
+    {
+      "id": "e46",
+      "offset": 500400,
+      "hook": "meal",
+      "inputs": {
+        "meal": "dinner",
+        "kcal": 650.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "fa9696a9-1b28-4af5-a2c1-55debe1f5b3f",
+      "note": "Saturday 19:00: dinner; no lunch was logged this day"
+    },
+    {
+      "id": "e47",
+      "offset": 545400,
+      "hook": "meal",
+      "inputs": {
+        "meal": "breakfast",
+        "kcal": 250.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "5690a5ca-1015-430a-9518-8a9b0944f2f1",
+      "note": "Sunday 07:30: breakfast"
+    },
+    {
+      "id": "e63",
+      "offset": 557700,
+      "hook": "audio",
+      "inputs": {
+        "identifier": "bt-gym",
+        "connected": true
+      },
+      "event_id": "aae2ed07-2231-4dd4-98e8-11976f96ba82",
+      "note": "Sunday 10:55: the gym headphones connect for the gym check-in and stay connected"
+    },
+    {
+      "id": "e22",
+      "offset": 558000,
+      "hook": "tap.checkin",
+      "inputs": {
+        "label": "gym"
+      },
+      "event_id": "4506c7d8-8192-44a5-90a1-a2b3c4d5e6f7",
+      "note": "Sunday: the first of two taps a second apart, so the second joins the run in progress"
+    },
+    {
+      "id": "e23",
+      "offset": 558001,
+      "hook": "tap.checkin",
+      "inputs": {
+        "label": "gym"
+      },
+      "event_id": "5617d8e9-92a3-45b6-91b2-b3c4d5e6f708",
+      "note": "Sunday: the second tap, while the job from the first is still running"
+    },
+    {
+      "id": "e48",
+      "offset": 563400,
+      "hook": "meal",
+      "inputs": {
+        "meal": "lunch",
+        "kcal": 500.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "f4b0a1c2-3196-4eb9-9d93-357f0edf5ebe",
+      "note": "Sunday 12:30: lunch"
+    },
+    {
+      "id": "e20",
+      "offset": 572400,
+      "hook": "tap.checkin",
+      "inputs": {
+        "label": "gym"
+      },
+      "event_id": "2394a5b6-6f70-4283-9e8f-8091a2b3c4d6",
+      "note": "Sunday, the gym check-in"
+    },
+    {
+      "id": "e30",
+      "offset": 583200,
+      "hook": "network",
+      "inputs": {
+        "identifier": "net-home",
+        "connected": true
+      },
+      "event_id": "ea65db1a-8479-416d-a566-092a7413d52d",
+      "note": "Sunday 18:00: home is joined and stays joined"
+    },
+    {
+      "id": "e49",
+      "offset": 586800,
+      "hook": "meal",
+      "inputs": {
+        "meal": "dinner",
+        "kcal": 650.0,
+        "food_name": "a food name that must not leave"
+      },
+      "event_id": "c73e4d11-23fd-4b9d-a137-e614ab7e18bf",
+      "note": "Sunday 19:00: dinner"
+    },
+    {
+      "id": "e21",
+      "offset": 595800,
+      "hook": "power",
+      "inputs": {
+        "action": "android.intent.action.ACTION_POWER_CONNECTED",
+        "level": 0.18,
+        "plugged": "usb"
+      },
+      "event_id": "34a5b6c7-7081-4394-8f90-91a2b3c4d5e7",
+      "note": "Sunday night, on the charger"
+    }
+  ],
+  "place_events": [
+    {
+      "id": "p01",
+      "offset": 367200,
+      "phase": "thursday-to-friday",
+      "kind": "place.left",
+      "label": "home-area",
+      "event_id": "b7000000-0000-4000-8000-000000000101",
+      "note": "Friday 06:00: the 30 km home area is left for the weekend"
+    },
+    {
+      "id": "p02",
+      "offset": 579600,
+      "phase": "sunday",
+      "kind": "place.arrived",
+      "label": "home-area",
+      "event_id": "b7000000-0000-4000-8000-000000000102",
+      "note": "Sunday 17:00: home again"
+    }
+  ],
+  "known_networks": {
+    "net-home": "home",
+    "net-office": "office"
+  },
+  "known_focus_modes": {
+    "mode-deep-work": "work",
+    "mode-sleep": "sleep"
+  },
+  "known_audio_devices": {
+    "bt-gym": "gym-headphones"
+  }
+}

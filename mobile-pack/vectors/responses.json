@@ -1,0 +1,249 @@
+{
+  "note": "Each row is one answer to one send, and the outbox action the core takes. 'failure' is which rung of the backoff ladder the wait comes from; the delay itself, jitter and all, is pinned in backoff.json.",
+  "seed": 20261214,
+  "cases": [
+    {
+      "id": "r01",
+      "about": "accepted",
+      "status": 200,
+      "body": {
+        "status": "accepted",
+        "duplicate": false
+      },
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "delete"
+      }
+    },
+    {
+      "id": "r02",
+      "about": "accepted, and already known",
+      "status": 200,
+      "body": {
+        "status": "accepted",
+        "duplicate": true
+      },
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "delete_duplicate"
+      }
+    },
+    {
+      "id": "r03",
+      "about": "duplicate as the status itself",
+      "status": 200,
+      "body": {
+        "status": "duplicate"
+      },
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "delete_duplicate"
+      }
+    },
+    {
+      "id": "r04",
+      "about": "a 200 this contract does not define",
+      "status": 200,
+      "body": {
+        "status": "ignored"
+      },
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "retry_backoff",
+        "failure": 1
+      }
+    },
+    {
+      "id": "r05",
+      "about": "a 200 with no body at all",
+      "status": 200,
+      "body": null,
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "retry_backoff",
+        "failure": 1
+      }
+    },
+    {
+      "id": "r06",
+      "about": "a field the host refuses",
+      "status": 422,
+      "body": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "data",
+              "minutes"
+            ]
+          }
+        ]
+      },
+      "retry_after": null,
+      "kind": "workout.ended",
+      "expect": {
+        "action": "delete_rejected"
+      }
+    },
+    {
+      "id": "r07",
+      "about": "the grant was withdrawn",
+      "status": 403,
+      "body": {
+        "detail": "grant withdrawn"
+      },
+      "retry_after": null,
+      "kind": "workout.ended",
+      "expect": {
+        "action": "delete_family"
+      }
+    },
+    {
+      "id": "r08",
+      "about": "the pairing token was refused",
+      "status": 401,
+      "body": {
+        "detail": "token refused"
+      },
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "stop_pairing"
+      }
+    },
+    {
+      "id": "r09",
+      "about": "the place was not confirmed yet",
+      "status": 409,
+      "body": {
+        "reason": "not_confirmed"
+      },
+      "retry_after": null,
+      "kind": "place.arrived",
+      "expect": {
+        "action": "hold"
+      }
+    },
+    {
+      "id": "r10",
+      "about": "not_confirmed on a kind that has no places",
+      "status": 409,
+      "body": {
+        "reason": "not_confirmed"
+      },
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "retry_backoff",
+        "failure": 1
+      }
+    },
+    {
+      "id": "r11",
+      "about": "a place that is cooling down",
+      "status": 409,
+      "body": {
+        "reason": "cooldown"
+      },
+      "retry_after": null,
+      "kind": "place.arrived",
+      "expect": {
+        "action": "retry_backoff",
+        "failure": 1
+      }
+    },
+    {
+      "id": "r12",
+      "about": "asked to come back in two minutes",
+      "status": 429,
+      "body": null,
+      "retry_after": 120,
+      "kind": "power.connected",
+      "expect": {
+        "action": "retry_after",
+        "wait_seconds": 120
+      }
+    },
+    {
+      "id": "r13",
+      "about": "a 429 with no Retry-After",
+      "status": 429,
+      "body": null,
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "retry_backoff",
+        "failure": 1
+      }
+    },
+    {
+      "id": "r14",
+      "about": "the host is busy",
+      "status": 503,
+      "body": {
+        "detail": "busy"
+      },
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "retry_backoff",
+        "failure": 1
+      }
+    },
+    {
+      "id": "r15",
+      "about": "the host failed",
+      "status": 500,
+      "body": null,
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "retry_backoff",
+        "failure": 1
+      }
+    },
+    {
+      "id": "r16",
+      "about": "a route that is not there",
+      "status": 404,
+      "body": {
+        "detail": "unknown profile"
+      },
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "retry_backoff",
+        "failure": 1
+      }
+    },
+    {
+      "id": "r17",
+      "about": "no network at all",
+      "status": 0,
+      "body": null,
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "retry_backoff",
+        "failure": 1
+      }
+    },
+    {
+      "id": "r18",
+      "about": "the fourth failure in a row",
+      "status": 503,
+      "body": null,
+      "retry_after": null,
+      "kind": "power.connected",
+      "expect": {
+        "action": "retry_backoff",
+        "failure": 4
+      }
+    }
+  ]
+}

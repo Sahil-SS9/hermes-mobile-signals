@@ -1,0 +1,1693 @@
+{
+  "about": "The meal, network, focus, audio and travel mappers' rules, as a sequence of mapper calls and the events they produce. Both cores run every case; check.py holds the shapes against the contract.",
+  "meal_cases": [
+    {
+      "id": "m01",
+      "about": "several records for one breakfast make one event; occurred_at is the earliest record; kcal_today is floored and drops the food name",
+      "steps": [
+        {
+          "op": "record",
+          "meal": "breakfast",
+          "occurred_at": "2026-12-14T07:00:00+00:00",
+          "kilocalories": 300.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "breakfast",
+          "occurred_at": "2026-12-14T07:05:00+00:00",
+          "kilocalories": 200.5,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "breakfast",
+          "occurred_at": "2026-12-14T07:10:00+00:00",
+          "kilocalories": null,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T07:00:00+00:00",
+          "data": {
+            "meal": "breakfast",
+            "kcal_today": 500
+          }
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "about": "kcal_today of 799.9 is rounded down to 799",
+      "steps": [
+        {
+          "op": "record",
+          "meal": "lunch",
+          "occurred_at": "2026-12-14T12:00:00+00:00",
+          "kilocalories": 799.9,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T12:00:00+00:00",
+          "data": {
+            "meal": "lunch",
+            "kcal_today": 799
+          }
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "about": "a day's energy over 20000 is capped at 20000",
+      "steps": [
+        {
+          "op": "record",
+          "meal": "breakfast",
+          "occurred_at": "2026-12-14T07:00:00+00:00",
+          "kilocalories": 12000.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "lunch",
+          "occurred_at": "2026-12-14T12:00:00+00:00",
+          "kilocalories": 9000.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T07:00:00+00:00",
+          "data": {
+            "meal": "breakfast",
+            "kcal_today": 20000
+          }
+        },
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T12:00:00+00:00",
+          "data": {
+            "meal": "lunch",
+            "kcal_today": 20000
+          }
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "about": "each named meal sends at most once per local date, and the next local date sends again",
+      "steps": [
+        {
+          "op": "record",
+          "meal": "breakfast",
+          "occurred_at": "2026-12-14T07:00:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "lunch",
+          "occurred_at": "2026-12-14T12:00:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "snack",
+          "occurred_at": "2026-12-14T15:00:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "dinner",
+          "occurred_at": "2026-12-14T19:00:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "record",
+          "meal": "breakfast",
+          "occurred_at": "2026-12-14T23:00:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "lunch",
+          "occurred_at": "2026-12-14T23:00:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "snack",
+          "occurred_at": "2026-12-14T23:00:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "dinner",
+          "occurred_at": "2026-12-14T23:00:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "record",
+          "meal": "breakfast",
+          "occurred_at": "2026-12-15T07:00:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T07:00:00+00:00",
+          "data": {
+            "meal": "breakfast",
+            "kcal_today": 400
+          }
+        },
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T12:00:00+00:00",
+          "data": {
+            "meal": "lunch",
+            "kcal_today": 400
+          }
+        },
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T15:00:00+00:00",
+          "data": {
+            "meal": "snack",
+            "kcal_today": 400
+          }
+        },
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T19:00:00+00:00",
+          "data": {
+            "meal": "dinner",
+            "kcal_today": 400
+          }
+        },
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-15T07:00:00+00:00",
+          "data": {
+            "meal": "breakfast",
+            "kcal_today": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "about": "unknown sends once per 60-minute window starting at the first record",
+      "steps": [
+        {
+          "op": "record",
+          "meal": "unknown",
+          "occurred_at": "2026-12-14T10:00:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "unknown",
+          "occurred_at": "2026-12-14T10:30:00+00:00",
+          "kilocalories": 50.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "record",
+          "meal": "unknown",
+          "occurred_at": "2026-12-14T10:59:59+00:00",
+          "kilocalories": 25.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "record",
+          "meal": "unknown",
+          "occurred_at": "2026-12-14T11:00:00+00:00",
+          "kilocalories": 25.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T10:00:00+00:00",
+          "data": {
+            "meal": "unknown",
+            "kcal_today": 150
+          }
+        },
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T11:00:00+00:00",
+          "data": {
+            "meal": "unknown",
+            "kcal_today": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": "m06",
+      "about": "a day with no energy records sends null",
+      "steps": [
+        {
+          "op": "record",
+          "meal": "dinner",
+          "occurred_at": "2026-12-14T19:00:00+00:00",
+          "kilocalories": null,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T19:00:00+00:00",
+          "data": {
+            "meal": "dinner",
+            "kcal_today": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "about": "midnight splits the local date for a named meal",
+      "steps": [
+        {
+          "op": "record",
+          "meal": "lunch",
+          "occurred_at": "2026-12-14T23:59:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "lunch",
+          "occurred_at": "2026-12-15T00:01:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-14T23:59:00+00:00",
+          "data": {
+            "meal": "lunch",
+            "kcal_today": 100
+          }
+        },
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-12-15T00:01:00+00:00",
+          "data": {
+            "meal": "lunch",
+            "kcal_today": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "m08",
+      "about": "a clock-change day still has one local date, so one dinner event with both energies",
+      "steps": [
+        {
+          "op": "record",
+          "meal": "dinner",
+          "occurred_at": "2026-10-25T00:30:00+01:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "record",
+          "meal": "dinner",
+          "occurred_at": "2026-10-25T23:30:00+00:00",
+          "kilocalories": 100.0,
+          "food_name": "a food name that must not leave"
+        },
+        {
+          "op": "flush"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "meal.logged",
+          "label": null,
+          "occurred_at": "2026-10-25T00:30:00+01:00",
+          "data": {
+            "meal": "dinner",
+            "kcal_today": 200
+          }
+        }
+      ]
+    }
+  ],
+  "network_cases": [
+    {
+      "id": "n01",
+      "about": "a joined known network is sent straight away with the user's label, never the identifier",
+      "known": {
+        "net-home": "home",
+        "net-office": "office"
+      },
+      "steps": [
+        {
+          "op": "joined",
+          "identifier": "net-home",
+          "at": "2026-12-14T07:00:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "network.joined",
+          "label": "home",
+          "occurred_at": "2026-12-14T07:00:00+00:00",
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "about": "a loss followed by a rejoin within 60 seconds sends neither event",
+      "known": {
+        "net-home": "home"
+      },
+      "steps": [
+        {
+          "op": "lost",
+          "identifier": "net-home",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "joined",
+          "identifier": "net-home",
+          "at": "2026-12-14T09:00:30+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:01:01+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "n03",
+      "about": "a loss held for 61 seconds sends network.lost; at 60 seconds it is still held",
+      "known": {
+        "net-office": "office"
+      },
+      "steps": [
+        {
+          "op": "lost",
+          "identifier": "net-office",
+          "at": "2026-12-14T10:00:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T10:01:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T10:01:01+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "network.lost",
+          "label": "office",
+          "occurred_at": "2026-12-14T10:00:00+00:00",
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "about": "a loss rejoined 90 seconds later with no flush sends lost and then joined",
+      "known": {
+        "net-home": "home"
+      },
+      "steps": [
+        {
+          "op": "lost",
+          "identifier": "net-home",
+          "at": "2026-12-14T10:00:00+00:00"
+        },
+        {
+          "op": "joined",
+          "identifier": "net-home",
+          "at": "2026-12-14T10:01:30+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "network.lost",
+          "label": "home",
+          "occurred_at": "2026-12-14T10:00:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "network.joined",
+          "label": "home",
+          "occurred_at": "2026-12-14T10:01:30+00:00",
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "about": "an unknown network sends nothing and its identifier is not a known label",
+      "known": {
+        "net-home": "home"
+      },
+      "steps": [
+        {
+          "op": "joined",
+          "identifier": "net-other",
+          "at": "2026-12-14T10:00:00+00:00"
+        },
+        {
+          "op": "lost",
+          "identifier": "net-other",
+          "at": "2026-12-14T10:05:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T10:06:01+00:00"
+        }
+      ],
+      "expect": []
+    }
+  ],
+  "focus_cases": [
+    {
+      "id": "f01",
+      "about": "a known mode turned on is sent straight away with the user's label, never the system's name",
+      "known": {
+        "mode-deep-work": "work",
+        "mode-sleep": "sleep"
+      },
+      "steps": [
+        {
+          "op": "changed",
+          "identifier": "mode-deep-work",
+          "state": "on",
+          "at": "2026-12-14T09:10:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "focus.changed",
+          "label": "work",
+          "occurred_at": "2026-12-14T09:10:00+00:00",
+          "data": {
+            "state": "on"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "about": "a mode that is not on the user's list sends nothing",
+      "known": {
+        "mode-deep-work": "work",
+        "mode-sleep": "sleep"
+      },
+      "steps": [
+        {
+          "op": "changed",
+          "identifier": "mode-other",
+          "state": "on",
+          "at": "2026-12-14T09:10:00+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "f03",
+      "about": "an off and an on within sixty seconds send neither",
+      "known": {
+        "mode-deep-work": "work",
+        "mode-sleep": "sleep"
+      },
+      "steps": [
+        {
+          "op": "changed",
+          "identifier": "mode-deep-work",
+          "state": "off",
+          "at": "2026-12-14T17:00:00+00:00"
+        },
+        {
+          "op": "changed",
+          "identifier": "mode-deep-work",
+          "state": "on",
+          "at": "2026-12-14T17:00:30+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "f04",
+      "about": "an off held past sixty seconds is sent at the moment it was reported",
+      "known": {
+        "mode-deep-work": "work",
+        "mode-sleep": "sleep"
+      },
+      "steps": [
+        {
+          "op": "changed",
+          "identifier": "mode-deep-work",
+          "state": "off",
+          "at": "2026-12-14T17:00:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T17:01:01+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "focus.changed",
+          "label": "work",
+          "occurred_at": "2026-12-14T17:00:00+00:00",
+          "data": {
+            "state": "off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "about": "a late return with no flush sends the off and then the on, in order",
+      "known": {
+        "mode-deep-work": "work",
+        "mode-sleep": "sleep"
+      },
+      "steps": [
+        {
+          "op": "changed",
+          "identifier": "mode-deep-work",
+          "state": "off",
+          "at": "2026-12-14T17:00:00+00:00"
+        },
+        {
+          "op": "changed",
+          "identifier": "mode-deep-work",
+          "state": "on",
+          "at": "2026-12-14T17:01:30+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "focus.changed",
+          "label": "work",
+          "occurred_at": "2026-12-14T17:00:00+00:00",
+          "data": {
+            "state": "off"
+          }
+        },
+        {
+          "kind": "focus.changed",
+          "label": "work",
+          "occurred_at": "2026-12-14T17:01:30+00:00",
+          "data": {
+            "state": "on"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "about": "a return after a flush sends only the on",
+      "known": {
+        "mode-deep-work": "work",
+        "mode-sleep": "sleep"
+      },
+      "steps": [
+        {
+          "op": "changed",
+          "identifier": "mode-deep-work",
+          "state": "off",
+          "at": "2026-12-14T17:00:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T17:01:01+00:00"
+        },
+        {
+          "op": "changed",
+          "identifier": "mode-deep-work",
+          "state": "on",
+          "at": "2026-12-14T17:01:30+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "focus.changed",
+          "label": "work",
+          "occurred_at": "2026-12-14T17:00:00+00:00",
+          "data": {
+            "state": "off"
+          }
+        },
+        {
+          "kind": "focus.changed",
+          "label": "work",
+          "occurred_at": "2026-12-14T17:01:30+00:00",
+          "data": {
+            "state": "on"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "about": "a state the contract does not have sends nothing",
+      "known": {
+        "mode-deep-work": "work",
+        "mode-sleep": "sleep"
+      },
+      "steps": [
+        {
+          "op": "changed",
+          "identifier": "mode-deep-work",
+          "state": "paused",
+          "at": "2026-12-14T17:00:00+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "f08",
+      "about": "the other shared mode keeps its own label and does not clear the first one's held off",
+      "known": {
+        "mode-deep-work": "work",
+        "mode-sleep": "sleep"
+      },
+      "steps": [
+        {
+          "op": "changed",
+          "identifier": "mode-deep-work",
+          "state": "off",
+          "at": "2026-12-14T23:00:00+00:00"
+        },
+        {
+          "op": "changed",
+          "identifier": "mode-sleep",
+          "state": "on",
+          "at": "2026-12-14T23:00:10+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T23:01:01+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "focus.changed",
+          "label": "sleep",
+          "occurred_at": "2026-12-14T23:00:10+00:00",
+          "data": {
+            "state": "on"
+          }
+        },
+        {
+          "kind": "focus.changed",
+          "label": "work",
+          "occurred_at": "2026-12-14T23:00:00+00:00",
+          "data": {
+            "state": "off"
+          }
+        }
+      ]
+    }
+  ],
+  "audio_cases": [
+    {
+      "id": "a01",
+      "about": "a known device connecting is sent straight away with the user's label, never the identifier",
+      "known": {
+        "bt-gym": "gym-headphones",
+        "bt-car": "car"
+      },
+      "steps": [
+        {
+          "op": "connected",
+          "identifier": "bt-gym",
+          "at": "2026-12-15T14:55:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "audio.connected",
+          "label": "gym-headphones",
+          "occurred_at": "2026-12-15T14:55:00+00:00",
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "a02",
+      "about": "a device that is not on the user's list sends nothing",
+      "known": {
+        "bt-gym": "gym-headphones",
+        "bt-car": "car"
+      },
+      "steps": [
+        {
+          "op": "connected",
+          "identifier": "bt-other",
+          "at": "2026-12-15T15:30:00+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "a03",
+      "about": "a disconnect and a reconnect within sixty seconds send neither",
+      "known": {
+        "bt-gym": "gym-headphones",
+        "bt-car": "car"
+      },
+      "steps": [
+        {
+          "op": "disconnected",
+          "identifier": "bt-gym",
+          "at": "2026-12-17T19:30:00+00:00"
+        },
+        {
+          "op": "connected",
+          "identifier": "bt-gym",
+          "at": "2026-12-17T19:30:30+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "a04",
+      "about": "a disconnect held past sixty seconds is sent at the moment it was reported",
+      "known": {
+        "bt-gym": "gym-headphones",
+        "bt-car": "car"
+      },
+      "steps": [
+        {
+          "op": "disconnected",
+          "identifier": "bt-gym",
+          "at": "2026-12-17T20:30:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-17T20:31:01+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "audio.disconnected",
+          "label": "gym-headphones",
+          "occurred_at": "2026-12-17T20:30:00+00:00",
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "a05",
+      "about": "a late reconnect with no flush sends the disconnect and then the connect, in order",
+      "known": {
+        "bt-gym": "gym-headphones",
+        "bt-car": "car"
+      },
+      "steps": [
+        {
+          "op": "disconnected",
+          "identifier": "bt-gym",
+          "at": "2026-12-17T20:30:00+00:00"
+        },
+        {
+          "op": "connected",
+          "identifier": "bt-gym",
+          "at": "2026-12-17T20:31:30+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "audio.disconnected",
+          "label": "gym-headphones",
+          "occurred_at": "2026-12-17T20:30:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "audio.connected",
+          "label": "gym-headphones",
+          "occurred_at": "2026-12-17T20:31:30+00:00",
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "a06",
+      "about": "a reconnect after a flush sends only the connect",
+      "known": {
+        "bt-gym": "gym-headphones",
+        "bt-car": "car"
+      },
+      "steps": [
+        {
+          "op": "disconnected",
+          "identifier": "bt-gym",
+          "at": "2026-12-17T20:30:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-17T20:31:01+00:00"
+        },
+        {
+          "op": "connected",
+          "identifier": "bt-gym",
+          "at": "2026-12-17T20:31:30+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "audio.disconnected",
+          "label": "gym-headphones",
+          "occurred_at": "2026-12-17T20:30:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "audio.connected",
+          "label": "gym-headphones",
+          "occurred_at": "2026-12-17T20:31:30+00:00",
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "a07",
+      "about": "a disconnect for a device that is not on the list sends nothing",
+      "known": {
+        "bt-gym": "gym-headphones",
+        "bt-car": "car"
+      },
+      "steps": [
+        {
+          "op": "disconnected",
+          "identifier": "bt-other",
+          "at": "2026-12-17T20:30:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-17T20:31:01+00:00"
+        }
+      ],
+      "expect": []
+    }
+  ],
+  "journey_cases": [
+    {
+      "id": "j01",
+      "about": "a vehicle segment of four minutes and fifty-nine seconds sends nothing",
+      "steps": [
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "exited",
+          "activity": "still",
+          "at": "2026-12-14T09:04:59+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:20:00+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "j02",
+      "about": "a journey still running at five minutes sends started, with its true start",
+      "steps": [
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:05:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "journey.started",
+          "label": null,
+          "occurred_at": "2026-12-14T09:00:00+00:00",
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "j03",
+      "about": "a journey of exactly five minutes sends started at its true start and ended with five minutes",
+      "steps": [
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "exited",
+          "activity": "walking",
+          "at": "2026-12-14T09:05:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:08:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "journey.started",
+          "label": null,
+          "occurred_at": "2026-12-14T09:00:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "journey.ended",
+          "label": null,
+          "occurred_at": "2026-12-14T09:05:00+00:00",
+          "data": {
+            "minutes": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "j04",
+      "about": "a stop of two minutes joins one journey: the length runs across the stop",
+      "steps": [
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "exited",
+          "activity": "still",
+          "at": "2026-12-14T09:10:00+00:00"
+        },
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T09:12:00+00:00"
+        },
+        {
+          "op": "exited",
+          "activity": "walking",
+          "at": "2026-12-14T09:30:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:34:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "journey.started",
+          "label": null,
+          "occurred_at": "2026-12-14T09:00:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "journey.ended",
+          "label": null,
+          "occurred_at": "2026-12-14T09:30:00+00:00",
+          "data": {
+            "minutes": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "j05",
+      "about": "a stop of three minutes splits: the first journey ends where the vehicle stopped, the next is new",
+      "steps": [
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "exited",
+          "activity": "still",
+          "at": "2026-12-14T09:10:00+00:00"
+        },
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T09:13:00+00:00"
+        },
+        {
+          "op": "exited",
+          "activity": "walking",
+          "at": "2026-12-14T09:30:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:34:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "journey.started",
+          "label": null,
+          "occurred_at": "2026-12-14T09:00:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "journey.ended",
+          "label": null,
+          "occurred_at": "2026-12-14T09:10:00+00:00",
+          "data": {
+            "minutes": 10
+          }
+        },
+        {
+          "kind": "journey.started",
+          "label": null,
+          "occurred_at": "2026-12-14T09:13:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "journey.ended",
+          "label": null,
+          "occurred_at": "2026-12-14T09:30:00+00:00",
+          "data": {
+            "minutes": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "j06",
+      "about": "a journey longer than a day reports the contract's largest length, 1440 minutes",
+      "steps": [
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T00:00:00+00:00"
+        },
+        {
+          "op": "exited",
+          "activity": "walking",
+          "at": "2026-12-15T06:00:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-15T06:04:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "journey.started",
+          "label": null,
+          "occurred_at": "2026-12-14T00:00:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "journey.ended",
+          "label": null,
+          "occurred_at": "2026-12-15T06:00:00+00:00",
+          "data": {
+            "minutes": 1440
+          }
+        }
+      ]
+    },
+    {
+      "id": "j07",
+      "about": "a journey learnt late keeps its true times, however late the phone asks",
+      "steps": [
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "exited",
+          "activity": "walking",
+          "at": "2026-12-14T09:30:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T14:00:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "journey.started",
+          "label": null,
+          "occurred_at": "2026-12-14T09:00:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "journey.ended",
+          "label": null,
+          "occurred_at": "2026-12-14T09:30:00+00:00",
+          "data": {
+            "minutes": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "j08",
+      "about": "ios samples: automotive means in a vehicle, a walking sample ends it, and the platform's own activity names never reach an event",
+      "steps": [
+        {
+          "op": "sample",
+          "activity": "automotive",
+          "confidence": "high",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "sample",
+          "activity": "automotive",
+          "confidence": "high",
+          "at": "2026-12-14T09:05:00+00:00"
+        },
+        {
+          "op": "sample",
+          "activity": "walking",
+          "confidence": "high",
+          "at": "2026-12-14T09:30:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:34:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "journey.started",
+          "label": null,
+          "occurred_at": "2026-12-14T09:00:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "journey.ended",
+          "label": null,
+          "occurred_at": "2026-12-14T09:30:00+00:00",
+          "data": {
+            "minutes": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "j09",
+      "about": "a vehicle sample the platform is unsure of, and an activity nobody defines, start nothing",
+      "steps": [
+        {
+          "op": "sample",
+          "activity": "automotive",
+          "confidence": "low",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "sample",
+          "activity": "unknown",
+          "confidence": "high",
+          "at": "2026-12-14T09:04:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:20:00+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "j10",
+      "about": "a low-confidence vehicle sample in the middle does not end a journey that is running",
+      "steps": [
+        {
+          "op": "sample",
+          "activity": "automotive",
+          "confidence": "medium",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "sample",
+          "activity": "automotive",
+          "confidence": "low",
+          "at": "2026-12-14T09:04:00+00:00"
+        },
+        {
+          "op": "sample",
+          "activity": "walking",
+          "confidence": "high",
+          "at": "2026-12-14T09:30:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:34:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "journey.started",
+          "label": null,
+          "occurred_at": "2026-12-14T09:00:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "journey.ended",
+          "label": null,
+          "occurred_at": "2026-12-14T09:30:00+00:00",
+          "data": {
+            "minutes": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "j11",
+      "about": "a stop of three minutes after a journey that never reached five minutes sends nothing at all",
+      "steps": [
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "exited",
+          "activity": "still",
+          "at": "2026-12-14T09:03:00+00:00"
+        },
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T09:06:00+00:00"
+        },
+        {
+          "op": "exited",
+          "activity": "walking",
+          "at": "2026-12-14T09:08:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:20:00+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "j12",
+      "about": "a vehicle sample with a low-confidence first sample does not start a journey, and a later confident one does",
+      "steps": [
+        {
+          "op": "sample",
+          "activity": "automotive",
+          "confidence": "low",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "sample",
+          "activity": "automotive",
+          "confidence": "high",
+          "at": "2026-12-14T09:01:00+00:00"
+        },
+        {
+          "op": "sample",
+          "activity": "still",
+          "confidence": "medium",
+          "at": "2026-12-14T09:40:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:45:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "journey.started",
+          "label": null,
+          "occurred_at": "2026-12-14T09:01:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "journey.ended",
+          "label": null,
+          "occurred_at": "2026-12-14T09:40:00+00:00",
+          "data": {
+            "minutes": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "j13",
+      "about": "a journey of thirty minutes and fifty-nine seconds reports thirty: a part minute is rounded down, never up",
+      "steps": [
+        {
+          "op": "entered",
+          "activity": "in_vehicle",
+          "at": "2026-12-14T09:00:00+00:00"
+        },
+        {
+          "op": "exited",
+          "activity": "walking",
+          "at": "2026-12-14T09:30:59+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-14T09:34:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "journey.started",
+          "label": null,
+          "occurred_at": "2026-12-14T09:00:00+00:00",
+          "data": {}
+        },
+        {
+          "kind": "journey.ended",
+          "label": null,
+          "occurred_at": "2026-12-14T09:30:59+00:00",
+          "data": {
+            "minutes": 30
+          }
+        }
+      ]
+    }
+  ],
+  "airplane_cases": [
+    {
+      "id": "p01",
+      "about": "airplane mode on and off within five minutes: a quick toggle sends neither event",
+      "steps": [
+        {
+          "op": "changed",
+          "state": "on",
+          "at": "2026-12-19T08:00:00+00:00"
+        },
+        {
+          "op": "changed",
+          "state": "off",
+          "at": "2026-12-19T08:01:00+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "p02",
+      "about": "an off exactly five minutes after the on still cancels both",
+      "steps": [
+        {
+          "op": "changed",
+          "state": "on",
+          "at": "2026-12-19T08:00:00+00:00"
+        },
+        {
+          "op": "changed",
+          "state": "off",
+          "at": "2026-12-19T08:05:00+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "p03",
+      "about": "an off five minutes and one second after the on sends both, in order, at their true times",
+      "steps": [
+        {
+          "op": "changed",
+          "state": "on",
+          "at": "2026-12-19T08:00:00+00:00"
+        },
+        {
+          "op": "changed",
+          "state": "off",
+          "at": "2026-12-19T08:05:01+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "airplane.changed",
+          "label": null,
+          "occurred_at": "2026-12-19T08:00:00+00:00",
+          "data": {
+            "state": "on"
+          }
+        },
+        {
+          "kind": "airplane.changed",
+          "label": null,
+          "occurred_at": "2026-12-19T08:05:01+00:00",
+          "data": {
+            "state": "off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "about": "an on still held after five minutes is sent by a flush, at the time it was turned on",
+      "steps": [
+        {
+          "op": "changed",
+          "state": "on",
+          "at": "2026-12-19T08:00:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-19T08:05:01+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "airplane.changed",
+          "label": null,
+          "occurred_at": "2026-12-19T08:00:00+00:00",
+          "data": {
+            "state": "on"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "about": "a late off with no flush in between sends both, the on first",
+      "steps": [
+        {
+          "op": "changed",
+          "state": "on",
+          "at": "2026-12-19T08:00:00+00:00"
+        },
+        {
+          "op": "changed",
+          "state": "off",
+          "at": "2026-12-19T08:30:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "airplane.changed",
+          "label": null,
+          "occurred_at": "2026-12-19T08:00:00+00:00",
+          "data": {
+            "state": "on"
+          }
+        },
+        {
+          "kind": "airplane.changed",
+          "label": null,
+          "occurred_at": "2026-12-19T08:30:00+00:00",
+          "data": {
+            "state": "off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "about": "an off with no on held is sent straight away",
+      "steps": [
+        {
+          "op": "changed",
+          "state": "off",
+          "at": "2026-12-19T12:00:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "airplane.changed",
+          "label": null,
+          "occurred_at": "2026-12-19T12:00:00+00:00",
+          "data": {
+            "state": "off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "about": "a state nobody defined sends nothing",
+      "steps": [
+        {
+          "op": "changed",
+          "state": "paused",
+          "at": "2026-12-19T08:00:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-19T08:30:00+00:00"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "p08",
+      "about": "after the on has been flushed, the off is sent alone",
+      "steps": [
+        {
+          "op": "changed",
+          "state": "on",
+          "at": "2026-12-19T08:00:00+00:00"
+        },
+        {
+          "op": "flush",
+          "at": "2026-12-19T08:06:00+00:00"
+        },
+        {
+          "op": "changed",
+          "state": "off",
+          "at": "2026-12-19T08:30:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "airplane.changed",
+          "label": null,
+          "occurred_at": "2026-12-19T08:00:00+00:00",
+          "data": {
+            "state": "on"
+          }
+        },
+        {
+          "kind": "airplane.changed",
+          "label": null,
+          "occurred_at": "2026-12-19T08:30:00+00:00",
+          "data": {
+            "state": "off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "about": "a second on while one is held keeps the first time",
+      "steps": [
+        {
+          "op": "changed",
+          "state": "on",
+          "at": "2026-12-19T08:00:00+00:00"
+        },
+        {
+          "op": "changed",
+          "state": "on",
+          "at": "2026-12-19T08:01:00+00:00"
+        },
+        {
+          "op": "changed",
+          "state": "off",
+          "at": "2026-12-19T08:30:00+00:00"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "airplane.changed",
+          "label": null,
+          "occurred_at": "2026-12-19T08:00:00+00:00",
+          "data": {
+            "state": "on"
+          }
+        },
+        {
+          "kind": "airplane.changed",
+          "label": null,
+          "occurred_at": "2026-12-19T08:30:00+00:00",
+          "data": {
+            "state": "off"
+          }
+        }
+      ]
+    }
+  ]
+}
